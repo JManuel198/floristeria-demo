@@ -1,0 +1,178 @@
+---
+import { Image, getImage } from 'astro:assets';
+import catalogo from '../data/catalogo.json';
+import { foto } from '../lib/fotos';
+const grupos = [['todo', 'Todo'], ['ramos', 'Ramos'], ['arreglos', 'Arreglos'], ['globos', 'Globos'], ['detalles', 'Con dulces o peluche']] as const;
+const VISIBLES = 8;
+const piezas = await Promise.all(catalogo.map(async (c) => {
+  const src = foto(c.foto);
+  const grande = await getImage({ src, width: Math.min(1100, src.width), format: 'webp' });
+  return { ...c, src, grande: grande.src, r: src.width / src.height };
+}));
+---
+<section id="catalogo" class="lado overflow-x-clip bg-neutro py-9 lg:py-20" aria-labelledby="catalogo-titulo">
+  <h2 class="titulo" id="catalogo-titulo" data-entra>Regalos que ya hicieron</h2>
+  <p class="mt-3 max-w-prose text-suave">Toca el que te guste y pide uno parecido. El precio depende de las flores y el tamaño.</p>
+  <div class="filtros" id="filtros" role="radiogroup" aria-label="Filtrar el catálogo">
+    <span class="marca" aria-hidden="true"></span>
+    {grupos.map(([id, n], i) => <label class="opcion"><input type="radio" name="grupo" value={id} checked={i === 0} /><span>{n}</span></label>)}
+  </div>
+  <ul class="muro mt-4" id="muro" data-entra="lado">
+    {piezas.map((p, i) => (
+      <li style={`--r:${p.r.toFixed(3)}`} data-grupos={p.grupos.join(' ')} class:list={{ resto: i >= VISIBLES }}>
+        <button type="button" data-foto={p.foto} data-nombre={p.nombre} data-regalo={p.regalo} data-detalle={p.detalle} data-precio={p.precio} data-grande={p.grande}>
+          <Image src={p.src} alt={p.detalle} widths={[260, 420, 640]} sizes="(min-width: 960px) 26vw, 76vw" />
+          <span class="nombre">{p.nombre}</span><span class="precio">{p.precio}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <button type="button" class="enlace mt-3 max-lg:!hidden" id="ver-todos">Ver los {piezas.length}</button>
+
+  <dialog id="ficha" aria-labelledby="ficha-nombre">
+    <div class="ficha">
+      <img id="ficha-foto" alt="" />
+      <div class="texto">
+        <h3 class="titulo" id="ficha-nombre"></h3>
+        <p id="ficha-detalle" class="mt-4 text-[19px]"></p>
+        <p id="ficha-precio" class="mt-2 text-suave"></p>
+        <button type="button" class="lazo mt-7" id="uno-asi">Quiero uno así</button>
+        <button type="button" class="enlace mt-2 flex" id="cerrar">Seguir mirando</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  /* Cada foto conserva su proporción; las filas se reparten el ancho */
+  .filtros { position: relative; display: flex; gap: 0 6px; margin: 14px calc(-1 * clamp(20px, 5vw, 72px)) 0; padding-inline: clamp(20px, 5vw, 72px); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 40px; }
+  .filtros .marca { position: absolute; left: 0; top: 0; background: var(--color-rosa-oscuro); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); }
+  .filtros :global(.opcion) { flex: none; }
+  .filtros :global(.opcion span) { min-height: 46px; display: flex; align-items: center; padding: 0 22px 0 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .filtros.lista :global(.opcion input:checked + span) { color: #fff; font-weight: 600; }
+  .filtros :global(.opcion input:focus-visible + span) { outline-offset: -3px; }
+
+  .muro { --alto: 330px; display: flex; flex-wrap: wrap; gap: 22px 10px; }
+  .muro li { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--alto)); max-width: calc(var(--r) * var(--alto) * 1.4); min-width: 0; }
+  .muro button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; width: 100%; text-align: left; }
+  .muro :global(img) { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
+  .nombre { padding-top: 9px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .precio { padding-top: 9px; color: var(--color-suave); font-size: 15px; }
+  .muro button:hover .nombre { text-decoration-color: var(--color-rosa); }
+
+  dialog { width: min(980px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; background: var(--color-papel); color: inherit; overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgb(28 27 26 / .72); }
+  .ficha { display: grid; }
+  .ficha img { width: 100%; max-height: 52dvh; object-fit: cover; }
+  .texto { padding: 24px 22px 20px; border-top: 10px solid var(--color-rosa); }
+
+  @media (max-width: 959px) {
+    /* En teléfono se pasan con el dedo, en una sola fila */
+    .muro { --alto: min(104vw, 400px); flex-wrap: nowrap; gap: 10px; margin-inline: calc(-1 * clamp(20px, 5vw, 72px)); padding: 0 clamp(20px, 5vw, 72px) 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: clamp(20px, 5vw, 72px); scrollbar-width: none; }
+    .muro li { flex: none; width: min(calc(var(--r) * var(--alto)), 80vw); max-width: none; scroll-snap-align: start; }
+    .muro :global(img) { height: var(--alto); aspect-ratio: auto; }
+    .muro button:active :global(img) { scale: .98; }
+    .muro :global(img) { transition: scale .3s cubic-bezier(.2, .8, .2, 1); }
+  }
+  @media (min-width: 960px) { .muro:not(.todos) .resto { display: none; } }
+  @media (min-width: 760px) {
+    .ficha { grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .ficha img { height: 100%; max-height: calc(100dvh - 32px); }
+    .texto { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px; border-top: 0; border-left: 10px solid var(--color-rosa); }
+  }
+  @media (max-width: 759px) {
+    /* En teléfono la ficha sube desde abajo, al alcance del pulgar */
+    dialog { width: 100vw; max-height: calc(100dvh - 40px); margin: auto 0 0; }
+    .texto { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .texto .lazo { width: 100%; }
+  }
+</style>
+
+<script>
+  import { elegir } from '../scripts/estado-pedido';
+  import { deslizar, transicion } from '../scripts/mover';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const piezas = [...document.querySelectorAll<HTMLLIElement>('#muro li')];
+  const muro = $('#muro'), filtros = $('#filtros');
+  const verTodos = $('#ver-todos'), ficha = $<HTMLDialogElement>('#ficha');
+  let todos = false, actual: DOMStringMap = {}, abierta: HTMLElement | null = null;
+
+  const marcar = (animar = true) => {
+    deslizar(filtros.querySelector<HTMLElement>('.marca')!, filtros.querySelector<HTMLElement>('.opcion:has(input:checked)'), animar);
+    filtros.classList.add('lista');
+  };
+  new ResizeObserver(() => marcar(false)).observe(filtros);
+
+  const enPantalla = (n: Element) => { const c = n.getBoundingClientRect(); return c.width > 0 && c.right > 0 && c.left < innerWidth && c.bottom > 0 && c.top < innerHeight; };
+  /** Solo se nombran las fotos mientras dura el cambio, y solo las que se ven. */
+  function nombrar(si: boolean) {
+    piezas.forEach((p, i) => { p.style.viewTransitionName = si && enPantalla(p) ? `regalo-${i}` : ''; p.style.setProperty('view-transition-class', 'regalo'); });
+  }
+  let turno = 0;
+  function filtrar(despues?: () => void) {
+    const mio = ++turno, g = document.querySelector<HTMLInputElement>('[name=grupo]:checked')!.value;
+    marcar();
+    filtros.querySelector<HTMLElement>('.opcion:has(input:checked)')!.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    muro.classList.add('entro');
+    nombrar(true);
+    void transicion('filtro', () => {
+      piezas.forEach((p) => { p.hidden = g !== 'todo' && !p.dataset.grupos!.split(' ').includes(g); });
+      muro.classList.toggle('todos', todos || g !== 'todo');
+      muro.scrollLeft = 0;
+      verTodos.hidden = g !== 'todo' || todos;
+      nombrar(true);
+      despues?.();
+    }).then(() => { if (mio === turno) nombrar(false); });
+  }
+  document.querySelectorAll('[name=grupo]').forEach((r) => r.addEventListener('change', () => filtrar()));
+  verTodos.addEventListener('click', () => { todos = true; filtrar(() => document.querySelector<HTMLElement>('#muro .resto button')?.focus({ preventScroll: true })); });
+
+  /** La foto tocada crece hasta la ficha y al cerrar vuelve a su sitio. */
+  const fotoFicha = $<HTMLImageElement>('#ficha-foto');
+  function abrir(b: HTMLElement) {
+    abierta = b.querySelector('img');
+    abierta!.style.viewTransitionName = 'foto';
+    return transicion('ficha', () => {
+      abierta!.style.viewTransitionName = '';
+      fotoFicha.style.viewTransitionName = 'foto';
+      ficha.style.viewTransitionName = 'ficha';
+      ficha.showModal();
+    });
+  }
+  function cerrar(despues?: () => HTMLElement | null | undefined) {
+    if (!ficha.open) return;
+    fotoFicha.style.viewTransitionName = 'foto';
+    ficha.style.viewTransitionName = 'ficha';
+    let destino: HTMLElement | null | undefined;
+    void transicion('ficha', () => {
+      fotoFicha.style.viewTransitionName = ficha.style.viewTransitionName = '';
+      ficha.close();
+      destino = despues ? despues() : abierta;
+      if (destino && enPantalla(destino)) destino.style.viewTransitionName = 'foto';
+    }).then(() => { if (destino) destino.style.viewTransitionName = ''; });
+  }
+
+  piezas.forEach((p) => p.querySelector('button')!.addEventListener('click', (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    actual = b.dataset;
+    const img = fotoFicha;
+    img.src = b.querySelector('img')!.currentSrc;
+    img.alt = actual.detalle!;
+    const grande = new Image();
+    grande.src = actual.grande!;
+    const lista = grande.decode().then(() => true, () => false);
+    $('#ficha-nombre').textContent = actual.nombre!;
+    $('#ficha-detalle').textContent = actual.detalle!;
+    $('#ficha-precio').textContent = `Precio: ${actual.precio}`;
+    // La foto grande entra cuando la animación ya paró, para que no dé tirones
+    void abrir(b).then(() => lista).then((ok) => { if (ok && actual.foto === b.dataset.foto) img.src = grande.src; });
+  }));
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) cerrar(); });
+  ficha.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+  $('#cerrar').addEventListener('click', () => cerrar());
+  // "Quiero uno así": la foto viaja hasta el pedido
+  $('#uno-asi').addEventListener('click', () => cerrar(() => {
+    elegir({ regalo: actual.regalo, modelo: actual.nombre, flor: '' }, 0, true);
+    return document.querySelector<HTMLElement>('#modelo-foto');
+  }));
+</script>

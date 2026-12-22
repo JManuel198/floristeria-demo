@@ -1,0 +1,19 @@
+{
+  "pasos": [
+    { "titulo": "Cuéntales para quién es", "texto": "Eliges la ocasión, los colores y cuánto quieres gastar. No necesitas conocer los nombres de las flores." },
+    { "titulo": "Envíalo por WhatsApp", "texto": "El mensaje ya sale escrito. Ahí te confirman si se puede y el precio." },
+    { "titulo": "Búscalo o que lo lleven", "texto": "Lo retiras en la tienda o pides delivery." }
+  ],
+  "confianza": [
+    { "fuerte": "5,0 en Google", "texto": "con 19 reseñas" },
+    { "fuerte": "31,5 mil seguidores", "texto": "en Instagram" },
+    { "fuerte": "Bolívares o dólares", "texto": "y cuotas con Cashea" }
+  ],
+  "historia": {
+    "titulo": "¡Tu momento especial en buenas manos!",
+    "texto": "Detrás de Coco Gifts están Maru y Ana. Hacen arte floral, bouquets de globos y rosas eternas. También decoran eventos con globos, arman árboles de Navidad y recargan helio.",
+    "pendiente": "[HISTORIA: cómo empezaron, contado por ellas]",
+    "foto": "ramo-tulipanes-blancos",
+    "alt": "Una mano sostiene un ramo de tulipanes blancos envuelto en papel rosado"
+  }
+}

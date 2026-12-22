@@ -1,0 +1,36 @@
+---
+import r from '../data/recorrido.json';
+---
+<section class="como lado" aria-labelledby="como-titulo">
+  <h2 class="titulo" id="como-titulo" data-entra>Pedir es así de fácil</h2>
+  <ol>
+    {r.pasos.map((p, i) => (
+      <li data-entra style={`--i:${i}`}>
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <div><h3>{p.titulo}</h3><p>{p.texto}</p></div>
+      </li>
+    ))}
+  </ol>
+  <ul class="confianza" data-entra>
+    {r.confianza.map((c) => <li><strong>{c.fuerte}</strong> {c.texto}</li>)}
+  </ul>
+</section>
+
+<style>
+  .como { padding-block: 40px 36px; background: var(--color-papel); }
+  ol { display: grid; gap: 22px; margin-top: 24px; }
+  ol li { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: start; }
+  .num { color: var(--color-rosa); font-size: 64px; font-weight: 800; line-height: .82; letter-spacing: -.06em; }
+  h3 { font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+  ol p { max-width: 38ch; margin-top: 4px; color: var(--color-suave); }
+  .confianza { display: grid; gap: 4px; margin-top: 28px; padding-top: 18px; border-top: 3px solid var(--color-rosa); }
+  .confianza strong { color: var(--color-rosa-oscuro); }
+  @media (min-width: 768px) {
+    .como { padding-block: 72px 56px; }
+    ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 64px); margin-top: 40px; }
+    ol li { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .num { font-size: clamp(96px, 10vw, 150px); }
+    h3 { font-size: clamp(23px, 2vw, 29px); }
+    .confianza { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 64px); margin-top: 48px; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import r from '../data/recorrido.json';
+import negocio from '../data/negocio.json';
+import { foto } from '../lib/fotos';
+const h = r.historia;
+---
+<section id="historia" class="historia" aria-labelledby="historia-titulo">
+  <div class="retrato" data-entra="destapar"><Image src={foto(h.foto)} alt={h.alt} widths={[420, 760, 1100]} sizes="(min-width: 960px) 46vw, 100vw" /></div>
+  <div class="relato">
+    <h2 id="historia-titulo" data-entra>{h.titulo}</h2>
+    <p class="firma" data-entra style="--i:1">{negocio.fundadoras}</p>
+    <p data-entra style="--i:2">{h.texto}</p>
+    <p data-entra style="--i:2" class="pendiente">{h.pendiente}</p>
+    <a class="lazo claro" href={negocio.instagram} target="_blank" rel="noopener">Ver su Instagram</a>
+  </div>
+</section>
+
+<style>
+  .historia { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-rosa-oscuro); color: #fff; overflow: clip; }
+  .retrato { background: var(--color-rosa); }
+  .retrato :global(img) { display: block; width: 100%; height: min(82vw, 520px); object-fit: cover; object-position: 50% 32%; }
+  .relato { padding: 24px clamp(20px, 5vw, 72px) 34px; }
+  h2 { font-size: clamp(38px, 5vw, 76px); font-weight: 800; line-height: .96; letter-spacing: -.05em; text-wrap: balance; }
+  .relato p { max-width: 44ch; margin-top: 16px; font-size: 18px; }
+  .relato .firma { margin-top: 12px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  .relato .pendiente { font-size: 16px; }
+  .lazo { margin-top: 20px; }
+  .lazo:focus-visible { outline: 0; }
+  @media (min-width: 960px) {
+    .historia { grid-template-columns: 46vw minmax(0, 1fr); }
+    .retrato :global(img) { height: 100%; max-height: 760px; min-height: 620px; }
+    .relato { align-self: center; padding: 64px clamp(20px, 5vw, 72px) 64px clamp(40px, 5vw, 88px); }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+// Navegación de teléfono, al alcance del pulgar. Se retira en la portada y mientras se arma el regalo.
+const sitios = [['catalogo', 'Regalos'], ['armar', 'Arma el tuyo'], ['tienda', 'La tienda']] as const;
+---
+<nav class="pulgar fuera" id="pulgar" aria-label="Secciones">
+  <span class="marca" aria-hidden="true"></span>
+  {sitios.map(([id, n]) => <a href={`#${id}`} data-sitio={id}>{id === 'armar' ? <span id="pulgar-armar">{n}</span> : n}</a>)}
+</nav>
+
+<style>
+  .pulgar { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1.35fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--color-piedra); transition: transform .38s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+  .pulgar.fuera { transform: translateY(105%); visibility: hidden; transition: transform .26s ease-in, visibility 0s .26s; }
+  a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 58px; color: var(--color-tinta); font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+  a:nth-of-type(2) { background: var(--color-rosa); color: #fff; font-size: 19px; font-weight: 700; }
+  a:active { background: var(--color-neutro); }
+  a:nth-of-type(2):active { background: var(--color-rosa-oscuro); }
+  a:focus-visible { outline-offset: -4px; }
+  a:nth-of-type(2):focus-visible { outline-color: #fff; }
+  .marca { position: absolute; z-index: 1; left: 0; top: 0; border-top: 4px solid var(--color-rosa-oscuro); pointer-events: none; }
+  @media (min-width: 960px) { .pulgar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pulgar, .pulgar.fuera { transition: none; } }
+</style>
+
+<script>
+  import { calma, deslizar } from '../scripts/mover';
+  const nav = document.querySelector<HTMLElement>('#pulgar')!, marca = nav.querySelector<HTMLElement>('.marca')!, armar = document.querySelector<HTMLElement>('#pulgar-armar')!;
+  const enlaces = [...nav.querySelectorAll<HTMLElement>('a')];
+
+  // La sección actual es la que cruza el centro de la pantalla
+  const ojo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = e.target.id;
+    document.querySelector('#armar')!.classList.toggle('dentro', id === 'armar');
+    nav.classList.toggle('fuera', e.target.matches('.portada') || id === 'armar');
+    enlaces.forEach((a) => { if (a.dataset.sitio === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const actual = enlaces.find((a) => a.dataset.sitio === id);
+    marca.style.opacity = actual ? '1' : '0';
+    deslizar(marca, actual);
+  }), { rootMargin: '-50% 0px -49% 0px' });
+  document.querySelectorAll('.portada, .como, #catalogo, #armar, #historia, #tienda').forEach((n) => ojo.observe(n));
+
+  let antes = 0;
+  document.addEventListener('coco:cuenta', (e) => {
+    const n = (e as CustomEvent<number>).detail;
+    armar.textContent = n ? `Tu regalo (${n})` : 'Arma el tuyo';
+    if (n > antes && !calma.matches) armar.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+    antes = n;
+  });
+</script>

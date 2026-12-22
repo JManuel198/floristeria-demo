@@ -1,0 +1,30 @@
+---
+import '@fontsource/playball';
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Armar from '../components/Armar.astro';
+import Catalogo from '../components/Catalogo.astro';
+import Tienda from '../components/Tienda.astro';
+import ComoSePide from '../components/ComoSePide.astro';
+import Historia from '../components/Historia.astro';
+import Pulgar from '../components/Pulgar.astro';
+import negocio from '../data/negocio.json';
+const ficha = {
+  '@context': 'https://schema.org', '@type': 'Florist', name: negocio.nombre, url: Astro.site!.href,
+  image: new URL('/compartir.jpg', Astro.site).href, telephone: `+${negocio.whatsapp}`, sameAs: [negocio.instagram],
+  address: { '@type': 'PostalAddress', streetAddress: negocio.direccion, addressLocality: negocio.ciudad, addressRegion: negocio.estado, addressCountry: 'VE' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:30', closes: '17:30' }],
+};
+---
+<Base titulo={`Coco Gifts: flores, globos y regalos en ${negocio.ciudad}`} descripcion={`Arma tu regalo con ramos, globos o rosas eternas y pídelo por WhatsApp. Floristería en ${negocio.ciudad}, ${negocio.horarioTexto.toLowerCase()}.`}>
+  <script is:inline type="application/ld+json" slot="cabeza" set:html={JSON.stringify(ficha)} />
+  <main>
+    <Portada />
+    <ComoSePide />
+    <Catalogo />
+    <Armar />
+    <Historia />
+  </main>
+  <Tienda />
+  <Pulgar />
+</Base>

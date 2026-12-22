@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  /* Los tres colores del logo: rosa, vino y marrón */
+  --color-tinta: #3d1c0d;
+  --color-suave: #6a4636;
+  --color-rosa: #d6487a;
+  --color-rosa-oscuro: #9c1a50;
+  --color-rosa-claro: #fbedf2;
+  --color-papel: #fffdfd;
+  --color-neutro: #fbedf2;
+  --color-piedra: #f0c7d8;
+  --breakpoint-lg: 60rem;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: var(--color-tinta); background: var(--color-papel); font-size: 17px; line-height: 1.45; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--color-rosa); outline-offset: 3px; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .lado { padding-inline: clamp(20px, 5vw, 72px); }
+  .titulo { font-weight: 700; font-size: clamp(32px, 4vw, 58px); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+  .solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Botón: una punta de cinta que se estira */
+  .lazo { display: inline-block; text-align: left; padding: 18px 46px 18px 26px; background: var(--color-rosa); color: #fff; font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%); transition: padding .3s ease-out, background-color .2s; }
+  .lazo:hover { padding-right: 62px; background: var(--color-rosa-oscuro); }
+  .lazo:active { padding-right: 34px; transition-duration: .08s; }
+  .lazo:focus-visible, .lazo:focus-visible:hover { outline: 0; box-shadow: inset 0 0 0 4px var(--color-tinta); }
+  .lazo.claro, .lazo.claro:hover { background: #fff; color: var(--color-rosa-oscuro); }
+  .enlace { min-height: 48px; display: inline-flex; align-items: center; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .enlace:hover { text-decoration-thickness: 2px; }
+
+  /* Opción de texto: se subraya en rosa, como en la portada */
+  .opcion { position: relative; display: inline-block; cursor: pointer; }
+  .opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .opcion span { display: block; padding: 9px 0; color: var(--color-suave); font-size: 18px; font-weight: 500; line-height: 1.45; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 7px; transition: color .2s, text-decoration-color .2s; }
+  .opcion:hover span { color: var(--color-tinta); }
+  .opcion input:checked + span { color: var(--color-tinta); font-weight: 700; text-decoration-color: var(--color-rosa); }
+  .opcion input:focus-visible + span { outline: 3px solid var(--color-rosa); outline-offset: 2px; }
+
+  /* Opción con foto: la cinta que la cruza se pinta al elegirla */
+  .pieza { position: relative; display: block; overflow: hidden; background: var(--color-neutro); cursor: pointer; }
+  .pieza input { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pieza img { position: absolute; inset: 0; width: 100%; height: calc(100% - 40px); object-fit: cover; }
+  .pieza img.suelta { object-fit: contain; object-position: right center; padding: 12px 0 8px 10px; }
+  .pieza:first-child img.suelta { object-position: center; padding-right: 10px; }
+  .pieza .banda { position: absolute; z-index: 2; inset: auto 0 0; min-height: 41px; padding: 11px clamp(10px, 1.2vw, 18px); background: var(--color-piedra); font-size: clamp(15px, 1.3vw, 19px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; transition: background-color .25s, color .25s; }
+  @media (hover: hover) { .pieza:hover .banda { background: var(--color-rosa); color: var(--color-tinta); } }
+  .pieza img { transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
+  .pieza:active img { scale: .96; }
+  /* Al elegir, la cinta vino entra desde la izquierda */
+  .pieza .banda { background: linear-gradient(var(--color-rosa-oscuro), var(--color-rosa-oscuro)) 0 0 / 0 100% no-repeat var(--color-piedra); transition: background-size .38s cubic-bezier(.2, .8, .2, 1), background-color .25s, color .25s; }
+  .pieza input:checked ~ .banda { background-size: 100% 100%; color: #fff; }
+  .pieza:has(input:focus-visible) { outline: 3px solid var(--color-rosa); outline-offset: 3px; }
+
+  .campo { width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 2px solid var(--color-tinta); border-radius: 0; background: none; color: inherit; font: inherit; font-size: 20px; font-weight: 500; }
+  .campo:focus { outline: 0; border-color: var(--color-rosa); box-shadow: 0 2px 0 var(--color-rosa); }
+}
+
+/* Entrada de cada bloque al llegar a la pantalla (scripts/mover.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  .mov [data-entra] { opacity: 0; transform: translateY(20px); }
+  .mov [data-entra='lado'] { transform: translateX(40px); }
+  .mov [data-entra='destapar'] { opacity: 1; transform: none; }
+  .mov [data-entra='destapar'] > * { clip-path: inset(0 0 100% 0); }
+  .mov [data-entra].entro { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .5s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .mov [data-entra='destapar'].entro > * { clip-path: inset(0); transition: clip-path .55s cubic-bezier(.2, .8, .2, 1); }
+}
+
+/* Transiciones de vista: filtrar el catálogo y abrir una ficha */
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+html[data-vt='filtro'] { view-transition-name: none; }
+::view-transition-new(.regalo):only-child { animation: vt-llega .38s ease-out both; }
+::view-transition-old(.regalo):only-child { animation: vt-sale .2s ease-in both; }
+::view-transition-group(foto) { z-index: 2; }
+::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; object-fit: cover; }
+::view-transition-new(ficha):only-child { animation: vt-sube .42s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-old(ficha):only-child { animation: vt-baja .26s ease-in both; }
+@keyframes vt-llega { from { opacity: 0; transform: scale(.92); } }
+@keyframes vt-sale { to { opacity: 0; transform: scale(.92); } }
+@keyframes vt-sube { from { opacity: 0; transform: translateY(70px); } }
+@keyframes vt-baja { to { opacity: 0; transform: translateY(70px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

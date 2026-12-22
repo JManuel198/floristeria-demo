@@ -1,0 +1,5 @@
+[
+  { "id": "te-amo", "cinta": "Te amo", "flor": "Rosas rojas", "significado": "Las rosas rojas hablan de amor apasionado.", "foto": "ramo-corazon-rosas", "alt": "Corazón de rosas rojas con las palabras I love you en dorado" },
+  { "id": "te-admiro", "cinta": "Te admiro", "flor": "Girasoles", "significado": "Los girasoles hablan de energía y admiración.", "foto": "ramo-girasoles", "alt": "Ramo de girasoles, rosas y claveles envuelto en papel claro" },
+  { "id": "te-quiero", "cinta": "Te quiero", "flor": "Gerberas", "significado": "Las gerberas hablan de amor inocente.", "foto": "ramo-gerberas", "alt": "Ramo de gerberas rosadas, rosas lilas y flores amarillas" }
+]

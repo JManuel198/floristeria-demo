@@ -1,78 +1,52 @@
-# CocoGifts — sitio web
+# Coco Gifts
 
-Sitio web de **CocoGifts**, floristería de arte floral hecho a mano en Acarigua,
-Edo. Portuguesa, Venezuela (ramos, bouquets con globos y rosas eternas). Es un sitio
-estático, mobile-first y en español: una página principal (`index.html`) más una
-página de catálogo completo (`catalogo.html`). El canal de venta es WhatsApp, mediante
-enlaces `wa.me` de cotización.
+Web de una página para Coco Gifts, floristería de Acarigua. El visitante arma su regalo y el pedido sale escrito a WhatsApp.
 
-## Tecnología
+Hecha con Astro, Tailwind CSS y TypeScript. Genera archivos estáticos: no necesita servidor ni base de datos.
 
-HTML semántico + CSS + JavaScript vanilla. **Sin framework, sin build, sin
-dependencias de npm.** La única dependencia externa son las fuentes de Google Fonts
-(Inter e Inter Tight).
+## Verla en tu computadora
 
-## Cómo correrlo localmente
-
-Al ser un sitio estático no requiere instalación ni compilación.
-
-- **Opción rápida**: abrir `index.html` directamente en el navegador.
-- **Con un servidor local** (recomendado, para que las rutas relativas y la caché se
-  comporten como en producción):
-
-  ```bash
-  # Python 3
-  python3 -m http.server 8000
-  # luego abrir http://localhost:8000
-
-  # o, con Node
-  npx serve
-  ```
-
-## Estructura de carpetas
-
-```
-floristeria-demo/
-├── index.html         Página principal (8 secciones)
-├── catalogo.html      Catálogo completo
-├── css/
-│   └── styles.css     Hoja de estilos única
-├── js/
-│   └── main.js        Tabs del catálogo + feed de fotos
-├── assets/
-│   └── img/           Imágenes del sitio
-├── CLAUDE.md          Guía técnica detallada del proyecto
-└── README.md          Este archivo
-```
-
-Para el detalle técnico (paleta de colores, tipografía, secciones, convenciones y
-qué queda pendiente del cliente), ver [`CLAUDE.md`](CLAUDE.md).
-
-## Deploy a Vercel
-
-El proyecto es un sitio estático, así que Vercel lo sirve sin configuración de build.
-
-**Desde el dashboard de Vercel:**
-
-1. Subir el proyecto a GitHub (repositorio: `JManuel198/floristeria-demo`).
-2. En [vercel.com](https://vercel.com), **Add New → Project** e importar el
-   repositorio.
-3. En la configuración:
-   - **Framework Preset**: `Other`.
-   - **Build Command**: dejar vacío.
-   - **Output Directory**: dejar vacío (se sirve la raíz del repo).
-4. **Deploy**. Cada push a la rama principal genera un nuevo despliegue automático.
-
-**Desde la CLI de Vercel** (alternativa):
+Hace falta [Node.js](https://nodejs.org) 22.23.4 o posterior.
 
 ```bash
-npm i -g vercel   # una sola vez
-vercel            # despliegue de previsualización
-vercel --prod     # despliegue a producción
+npm install
+npm run dev
 ```
 
-## Estado del proyecto
+Se abre en http://localhost:4321.
 
-Contenido pendiente de definir con el cliente: precios, número de WhatsApp real (hoy
-`584120000000` como placeholder), fotos reales, mapa de ubicación real y el catálogo
-completo definitivo. Ver el detalle en [`CLAUDE.md`](CLAUDE.md).
+Para compilar y ver la versión final:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Cambiar el contenido
+
+Todo está en `src/data/`. No hace falta tocar el diseño.
+
+| Quiero cambiar | Archivo |
+|---|---|
+| Teléfonos, dirección, horario, pagos, zonas | `negocio.json` |
+| Productos del catálogo, precios y orden | `catalogo.json` |
+| Opciones de "Arma tu regalo", presupuestos y textos de tarjeta | `armar.json` |
+| Ocasiones y ramos de la portada | `celebraciones.json` |
+| Sugerencias de "No tengo ideas" | `ideas.json` |
+| Cómo se pide, datos de confianza e historia | `recorrido.json` |
+
+Lo que está `[ENTRE CORCHETES]` falta por confirmar.
+
+**Precio.** Cambia `"precio": "[PRECIO]"` por el texto que quieras mostrar, por ejemplo `"precio": "Desde $00"`.
+
+**Foto nueva.** Guárdala en `src/assets/catalogo/` y escribe su nombre, sin `.jpg`, en `"foto"`. La web prepara sola las versiones livianas.
+
+**Un día distinto.** En `negocio.json`, dentro de `"fechas"`: `"AAAA-MM-DD": null` si cierran, o `"AAAA-MM-DD": ["08:30", "12:00"]` si cambian el horario.
+
+## Quitar el aviso de propuesta
+
+En `src/data/negocio.json`, cambia `"propuesta": true` por `false`. Quita la franja de arriba y permite que Google muestre la web. Hazlo solo cuando la tienda la apruebe.
+
+## Publicar
+
+`vercel.json` ya indica cómo compilar en Vercel. Si cambia la dirección de la web, actualiza `site` en `astro.config.mjs`.

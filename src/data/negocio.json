@@ -1,0 +1,26 @@
+{
+  "propuesta": true,
+  "nombre": "Coco Gifts",
+  "fundadoras": "Maru y Ana",
+  "lema": "¡Tu momento especial en buenas manos!",
+  "whatsapp": "584145596497",
+  "whatsappVisible": "0414-5596497",
+  "telefono": "584265505525",
+  "telefonoVisible": "0426-5505525",
+  "instagram": "https://www.instagram.com/cocogifts.ve/",
+  "usuario": "@cocogifts.ve",
+  "ciudad": "Acarigua",
+  "estado": "Portuguesa",
+  "direccion": "Av. 13 de Junio, edificio INVERFICA, planta baja, local 2",
+  "referencia": "Frente a Pollo Sabroso",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Coco+Gifts+Av.+13+de+Junio+Acarigua",
+  "horarioTexto": "Lunes a sábado, 8:30 a 5:30",
+  "horario": {
+    "semana": [null, ["08:30", "17:30"], ["08:30", "17:30"], ["08:30", "17:30"], ["08:30", "17:30"], ["08:30", "17:30"], ["08:30", "17:30"]],
+    "fechas": {}
+  },
+  "entrega": "Retiro en la tienda o delivery. Zonas y costo: [ZONA]",
+  "pagos": "Bolívares o dólares: pago móvil, transferencia, Zelle, Zinli, PayPal y efectivo. También cuotas con Cashea.",
+  "servicios": "Decoración con globos para eventos, recarga de helio y árboles de Navidad.",
+  "google": "5,0 en Google, con 19 reseñas"
+}

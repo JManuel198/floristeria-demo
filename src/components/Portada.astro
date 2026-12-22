@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import Cabecera from './Cabecera.astro';
+import negocio from '../data/negocio.json';
+import celebraciones from '../data/celebraciones.json';
+import ideas from '../data/ideas.json';
+import { foto } from '../lib/fotos';
+
+const nombres = [...new Set([...celebraciones, ...ideas].map((c) => c.foto))];
+const alt = (f: string) => [...celebraciones, ...ideas].find((c) => c.foto === f)!.alt;
+const primera = celebraciones[0]!;
+const intro = `Floristería en ${negocio.ciudad}. Armas el regalo aquí y lo pides por WhatsApp.`;
+---
+<div class="portada" style={negocio.propuesta ? '--aviso:28px' : undefined}>
+  <Cabecera />
+  <div class="escena lado">
+    <div class="base" aria-hidden="true"></div>
+    <form class="pregunta" id="portada-form">
+      <h1>Sorprende con flores y globos</h1>
+      <fieldset id="por-ocasion">
+        <legend>¿Qué celebramos?</legend>
+        <div class="opciones"><span class="marca" aria-hidden="true"></span>
+          {celebraciones.map((c, i) => <label class="opcion"><input type="radio" name="celebracion" value={c.id} checked={i === 0} /><span>{c.nombre}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset id="por-idea" hidden>
+        <legend>¿Qué quieres decirle?</legend>
+        <div class="opciones"><span class="marca" aria-hidden="true"></span>
+          {ideas.map((c) => <label class="opcion"><input type="radio" name="idea" value={c.id} /><span>{c.cinta}</span></label>)}
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="ramos">
+      {nombres.map((f) => <Image src={foto(f)} alt={alt(f)} widths={[420, 700, 1000]} sizes="(min-width: 960px) 44vw, 80vw" loading={f === primera.foto ? 'eager' : 'lazy'} fetchpriority={f === primera.foto ? 'high' : 'low'} class:list={['ramo', { puesto: f === primera.foto }]} data-foto={f} aria-hidden={f === primera.foto ? undefined : 'true'} />)}
+    </div>
+
+    <div class="cinta" aria-hidden="true"><p id="dedicatoria">{primera.cinta}</p></div>
+
+    <div class="cierre">
+      <p id="explicacion" data-base={intro}>{intro}</p>
+      <div class="acciones">
+        <a class="lazo" href="#armar" id="empezar">Armar mi regalo</a>
+        <button type="button" class="enlace" id="sin-ideas" aria-controls="por-idea" aria-expanded="false">No tengo ideas</button>
+        <a class="enlace" href="#armar" id="para-hoy">Es para hoy</a>
+      </div>
+    </div>
+  </div>
+  <p class="solo-lector" role="status" id="aviso-portada"></p>
+  <script type="application/json" id="datos-portada" set:html={JSON.stringify({ celebraciones, ideas })} />
+</div>
+
+<style>
+  /* Campo rosa arriba, cinta vino y base blanca: los colores del logo */
+  .portada { min-height: calc(100svh - var(--aviso, 0px)); display: grid; grid-template-rows: auto 1fr; background: var(--color-rosa); overflow: clip; }
+  .escena { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .base { background: var(--color-papel); margin-inline: calc(-1 * clamp(20px, 5vw, 72px)); }
+  .pregunta { position: relative; z-index: 3; color: #fff; }
+  h1 { margin: 0; font-weight: 800; font-size: clamp(38px, min(5.6vw, 10svh), 92px); line-height: .94; letter-spacing: -.05em; text-wrap: balance; padding-bottom: clamp(10px, 2.4svh, 24px); }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+
+  .opciones { position: relative; display: grid; }
+  .marca { position: absolute; left: 0; top: 0; background: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); }
+  .opciones :global(.opcion span) { min-height: 46px; display: flex; align-items: center; padding: 0 14px 0 12px; color: #fff; font-size: 19px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; transition: color .22s; }
+  .opciones.lista :global(.opcion input:checked + span) { color: var(--color-rosa-oscuro); }
+  .opciones :global(.opcion input:focus-visible + span) { outline-color: #fff; }
+
+  .ramos { position: relative; z-index: 1; }
+  .ramo { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; opacity: 0; visibility: hidden; }
+  .ramo.puesto { opacity: 1; visibility: visible; }
+
+  .cinta { position: relative; z-index: 2; height: var(--h); pointer-events: none; }
+  .cinta::before { content: ''; position: absolute; inset: 0 -10vw; background: var(--color-rosa-oscuro); }
+  .cinta p { position: relative; margin: 0; height: 100%; display: flex; align-items: center; color: #fff; font-size: calc(var(--h) * .6); font-weight: 600; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+
+  .cierre { position: relative; z-index: 3; }
+  .cierre p { max-width: 40ch; color: var(--color-suave); font-size: clamp(17px, 1.3vw, 20px); text-wrap: pretty; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-top: 14px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* La cinta se tiende con su texto, de izquierda a derecha */
+    .cinta { animation: tender .8s .15s cubic-bezier(.6, 0, .2, 1) backwards; }
+    @keyframes tender { from { clip-path: inset(0 110% 0 -10vw); } to { clip-path: inset(0 -10vw); } }
+    .ramo.puesto { animation: asomar .9s .1s cubic-bezier(.2, .8, .2, 1) backwards; }
+    @keyframes asomar { from { transform: translateY(14%); } }
+  }
+
+  @media (max-width: 959px) {
+    .escena { --h: 62px; grid-template-rows: auto minmax(236px, 1fr) auto; padding-top: 14px; }
+    .pregunta { text-align: center; }
+    legend { width: 100%; margin-top: 16px; }
+    .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; max-width: 520px; margin: 4px auto 0; text-align: left; }
+    .ramos { grid-area: 2 / 1; margin: 4px 0 -26px; }
+    .cinta { grid-area: 2 / 1; align-self: end; }
+    .base { grid-area: 3 / 1; }
+    .cierre { grid-area: 3 / 1; padding-block: 34px 14px; }
+    .cinta p { justify-content: center; font-size: clamp(34px, 10vw, 44px); }
+    .acciones .lazo { flex: 1 0 100%; }
+  }
+  @media (max-width: 379px) { .opciones :global(.opcion span) { padding: 0 10px 0 8px; font-size: 18.7px; letter-spacing: -.035em; } }
+  @media (min-width: 600px) and (max-width: 959px) {
+    h1 { font-size: 60px; }
+    .opciones { max-width: 460px; }
+    .cierre { text-align: center; }
+    .cierre p { margin-inline: auto; }
+    .acciones { justify-content: center; }
+    .acciones .lazo { flex: none; }
+  }
+  @media (min-width: 960px) {
+    .escena { --h: clamp(80px, min(7.4vw, 12svh), 116px); grid-template-columns: minmax(0, 1fr) 44vw; grid-template-rows: 1fr auto auto; }
+    .pregunta { grid-area: 1 / 1; align-self: center; padding-block: 12px 24px; }
+    legend { margin-top: clamp(14px, 3vh, 30px); font-size: 23px; }
+    .opciones { grid-template-columns: repeat(2, max-content); gap: 2px 18px; margin: 6px 0 0 -14px; }
+    .opciones :global(.opcion span) { padding: 0 24px 0 14px; font-size: 21px; }
+    .ramos { grid-area: 1 / 2 / -1 / 3; margin: -64px 0 12px; }
+    .cinta { grid-area: 2 / 1 / 3 / -1; }
+    .base { grid-area: 3 / 1 / 4 / -1; }
+    .cierre { grid-area: 3 / 1; padding-block: 22px 26px; }
+  }
+</style>
+
+<script>
+  import { elegir } from '../scripts/estado-pedido';
+  import { calma, deslizar } from '../scripts/mover';
+  interface Celebracion { id: string; cinta: string; foto: string }
+  interface Idea extends Celebracion { flor: string; significado: string }
+  const { celebraciones, ideas } = JSON.parse(document.querySelector('#datos-portada')!.textContent!) as { celebraciones: Celebracion[]; ideas: Idea[] };
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const dedicatoria = $('#dedicatoria'), explicacion = $('#explicacion'), aviso = $('#aviso-portada'), sinIdeas = $<HTMLButtonElement>('#sin-ideas');
+  const porOcasion = $('#por-ocasion'), porIdea = $('#por-idea');
+  const ramos = [...document.querySelectorAll<HTMLImageElement>('.ramo')];
+  let turno = 0;
+
+  async function poner(c: Celebracion) {
+    const mio = ++turno;
+    const idea = ideas.find((i) => i.id === c.id);
+    explicacion.textContent = idea ? `${idea.significado} ¿Lo armamos con ellas?`.replace('ellas', idea.flor === 'Girasoles' ? 'ellos' : 'ellas') : explicacion.dataset.base!;
+    aviso.textContent = `La cinta dice: ${c.cinta}`;
+    const antes = ramos.find((r) => r.classList.contains('puesto'))!, ahora = ramos.find((r) => r.dataset.foto === c.foto)!;
+    ahora.loading = 'eager';
+    ramos.forEach((r) => { r.classList.toggle('puesto', r === ahora); if (r === ahora) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true'); });
+    if (calma.matches) { dedicatoria.textContent = c.cinta; return; }
+    if (antes !== ahora) {
+      antes.animate([{ opacity: 1, visibility: 'visible', transform: 'none' }, { opacity: 0, visibility: 'visible', transform: 'translateY(5%)' }], { duration: 240, easing: 'ease-in' });
+      ahora.animate([{ opacity: 0, transform: 'translateY(12%)' }, { opacity: 1, offset: .35 }, { transform: 'none' }], { duration: 760, delay: 130, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    dedicatoria.animate([{ transform: 'none' }, { transform: 'translateX(-110vw)' }], { duration: 300, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+    // Con reloj y no con .finished: el texto cambia aunque el navegador pause la animación
+    await new Promise((listo) => setTimeout(listo, 300));
+    if (mio !== turno) return;
+    dedicatoria.getAnimations().forEach((a) => a.cancel());
+    dedicatoria.textContent = c.cinta;
+    dedicatoria.animate([{ transform: 'translateX(105vw)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.15,.9,.25,1)' });
+  }
+
+  // La cinta blanca viaja hasta la opción elegida
+  function marcar(animar = true) {
+    for (const f of [porOcasion, porIdea]) {
+      if (f.hidden) continue;
+      const caja = f.querySelector<HTMLElement>('.opciones')!;
+      deslizar(caja.querySelector<HTMLElement>('.marca')!, caja.querySelector<HTMLElement>('.opcion:has(input:checked)'), animar);
+      caja.classList.add('lista');
+    }
+  }
+  new ResizeObserver(() => marcar(false)).observe($('#portada-form'));
+
+  const marcada = (n: string) => document.querySelector<HTMLInputElement>(`[name=${n}]:checked`);
+  document.querySelectorAll<HTMLInputElement>('[name=celebracion]').forEach((r) => r.addEventListener('change', () => { marcar(); void poner(celebraciones.find((c) => c.id === r.value)!); }));
+  document.querySelectorAll<HTMLInputElement>('[name=idea]').forEach((r) => r.addEventListener('change', () => { marcar(); void poner(ideas.find((c) => c.id === r.value)!); }));
+
+  // "No tengo ideas" cambia la pregunta: de la ocasión a lo que se quiere decir
+  sinIdeas.addEventListener('click', () => {
+    const abrir = porIdea.hidden;
+    porIdea.hidden = !abrir;
+    porOcasion.hidden = abrir;
+    sinIdeas.setAttribute('aria-expanded', String(abrir));
+    sinIdeas.textContent = abrir ? 'Volver a las ocasiones' : 'No tengo ideas';
+    const r = abrir ? marcada('idea') ?? document.querySelector<HTMLInputElement>('[name=idea]')! : marcada('celebracion')!;
+    r.checked = true;
+    r.focus({ preventScroll: true });
+    marcar(false);
+    if (!calma.matches) (abrir ? porIdea : porOcasion).animate([{ opacity: 0, transform: `translateX(${abrir ? 40 : -40}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (abrir) document.querySelector('.portada')!.scrollIntoView({ block: 'start' });
+    void poner((abrir ? ideas : celebraciones).find((c) => c.id === r.value)!);
+  });
+
+  const llevar = () => porIdea.hidden
+    ? { ocasion: marcada('celebracion')!.value }
+    : (({ flor, cinta }) => ({ regalo: 'ramo', modelo: '', flor, frase: cinta }))(ideas.find((i) => i.id === marcada('idea')!.value)!);
+  $('#empezar').addEventListener('click', () => elegir(llevar(), 0));
+  $('#para-hoy').addEventListener('click', () => elegir({ ...llevar(), cuando: 'hoy' }, 0));
+</script>

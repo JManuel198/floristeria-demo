@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import datos from '../data/armar.json';
+import negocio from '../data/negocio.json';
+import { foto } from '../lib/fotos';
+import globo from '../assets/globo.webp';
+const pasos = ['Regalo', 'Estilo', 'Extras', 'Tarjeta', 'Entrega'];
+const chicas = { widths: [240, 400, 640], sizes: '(min-width: 960px) 280px, 32vw' };
+const pregunta = 'mb-2 text-[clamp(21px,1.9vw,27px)] font-bold leading-tight tracking-[-.03em]';
+---
+<section id="armar" class="armar lado" aria-labelledby="armar-titulo">
+  <noscript class="block py-6">Para armar tu regalo aquí hace falta JavaScript. También puedes <a class="underline" href={`https://wa.me/${negocio.whatsapp}`}>escribirnos por WhatsApp</a>.</noscript>
+  <form id="armar-form" class="taller" aria-labelledby="armar-titulo" novalidate>
+    <h2 class="titulo" id="armar-titulo" data-entra>Arma tu regalo</h2>
+    <!-- Los pasos son la cinta: avanza hasta donde vas -->
+    <nav aria-label="Pasos" class="pasos">
+      <span class="avance" id="avance" aria-hidden="true"></span>
+      <ol id="pasos-nav">
+        {pasos.map((p, i) => <li><button type="button" data-ir={i} class="paso-boton" aria-current={i === 0 ? 'step' : undefined}>{p}</button></li>)}
+      </ol>
+    </nav>
+    <input type="hidden" name="modelo" />
+    <input type="hidden" name="flor" />
+
+    <div class="paneles">
+      <div class="panel activo" data-paso="0">
+        <div class="modelo" id="modelo" hidden>
+          <img id="modelo-foto" alt="" width="72" height="72" />
+          <p>Uno parecido a<br /><strong id="modelo-nombre"></strong></p>
+          <button type="button" class="enlace" id="modelo-quitar">Quitar</button>
+        </div>
+        <fieldset>
+          <legend class={pregunta} tabindex="-1">¿Qué le regalamos?</legend>
+          <p id="error-regalo" class="mb-2 font-semibold text-rosa-oscuro" role="alert" hidden>Elige uno de los tres para poder enviarlo.</p>
+          <div class="piezas">
+            {datos.regalos.map((r) => (
+              <label class="pieza">
+                <input type="radio" name="regalo" value={r.id} />
+                {r.foto ? <Image src={foto(r.foto)} alt="" class="suelta" {...chicas} /> : <span class="absolute inset-x-0 top-[36%] text-center text-suave">[FOTO]</span>}
+                <span class="banda">{r.nombre}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="mt-6">
+          <legend class={pregunta}>¿Por qué ocasión?</legend>
+          <div class="flex flex-wrap gap-x-7">
+            {datos.ocasiones.map((o) => <label class="opcion"><input type="radio" name="ocasion" value={o.id} /><span>{o.nombre}</span></label>)}
+          </div>
+          <div data-si="otra" hidden class="mt-2 max-w-md">
+            <label for="otra" class="font-semibold">¿Cuál?</label>
+            <input class="campo" id="otra" name="otra" maxlength="40" autocomplete="off" enterkeyhint="done" />
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="panel" data-paso="1">
+        <fieldset>
+          <legend class={pregunta} tabindex="-1">¿Qué colores le gustan?</legend>
+          <p class="mb-3 text-suave">No necesitas saber nombres de flores.</p>
+          <div class="piezas">
+            {datos.estilos.map((e) => (
+              <label class="pieza">
+                <input type="radio" name="estilo" value={e.id} />
+                <Image src={foto(e.foto)} alt="" {...chicas} />
+                <span class="banda">{e.nombre}</span>
+              </label>
+            ))}
+          </div>
+          <label class="opcion mt-1"><input type="radio" name="estilo" value={datos.sinEstilo.id} /><span>{datos.sinEstilo.nombre}</span></label>
+        </fieldset>
+        <fieldset class="mt-4">
+          <legend class={pregunta}>¿Cuánto quieres gastar?</legend>
+          <p class="text-suave">Es una guía para proponerte algo, no un precio.</p>
+          <div class="flex flex-wrap gap-x-7">
+            {datos.presupuestos.map((p) => <label class="opcion"><input type="radio" name="presupuesto" value={p} /><span>{p}</span></label>)}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="panel" data-paso="2">
+        <fieldset>
+          <legend class={pregunta} tabindex="-1">¿Le ponemos algo más?</legend>
+          <p class="mb-3 text-suave">Puedes elegir varios, o ninguno.</p>
+          <div class="piezas">
+            {datos.extras.map((e) => (
+              <label class="pieza">
+                <input type="checkbox" name="extras" value={e.id} />
+                {e.foto ? <Image src={foto(e.foto)} alt="" {...chicas} /> : (
+                  <span class="globo"><Image src={globo} alt="" {...chicas} /><svg viewBox="0 0 100 100" aria-hidden="true" id="letras"></svg></span>
+                )}
+                <span class="banda">{e.nombre}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div data-si="globo" hidden class="mt-5 max-w-xl">
+          <label for="frase" class={pregunta}>¿Qué dice el globo?</label>
+          <div class="flex items-center gap-3">
+            <input class="campo" id="frase" name="frase" maxlength="32" autocomplete="off" enterkeyhint="done" aria-describedby="nota-frase" />
+          </div>
+          <p id="nota-frase" class="mt-2 text-[15px] text-suave">Hasta 32 letras. La tienda te confirma cómo queda.</p>
+        </div>
+      </div>
+
+      <div class="panel" data-paso="3">
+        <label for="tarjeta" class={`${pregunta} block`} tabindex="-1">¿Qué escribimos en la tarjeta?</label>
+        <p class="mb-4 text-suave">Si no quieres tarjeta, déjala en blanco.</p>
+        <div class="tarjeta">
+          <textarea id="tarjeta" name="tarjeta" rows="5" maxlength="180" aria-describedby="nota-tarjeta"></textarea>
+        </div>
+        <p id="nota-tarjeta" class="mt-3 text-[15px] text-suave">Hasta 180 letras. No olvides decir de quién es.</p>
+        <button type="button" class="enlace" id="idea-tarjeta">Escribe una por mí</button>
+      </div>
+
+      <div class="panel" data-paso="4">
+        <fieldset>
+          <legend class={pregunta} tabindex="-1">¿Para cuándo?</legend>
+          <div class="flex flex-wrap gap-x-7">
+            <label class="opcion"><input type="radio" name="cuando" value="hoy" /><span>Hoy</span></label>
+            <label class="opcion"><input type="radio" name="cuando" value="manana" /><span>Mañana</span></label>
+            <label class="opcion"><input type="radio" name="cuando" value="otro" /><span>Otro día</span></label>
+          </div>
+          <div data-si="otro" hidden class="mt-2 max-w-xs">
+            <label for="fecha" class="font-semibold">¿Qué día?</label>
+            <input class="campo" type="date" id="fecha" name="fecha" />
+          </div>
+        </fieldset>
+        <fieldset class="mt-6">
+          <legend class={pregunta}>¿Cómo lo recibes?</legend>
+          <div class="flex flex-wrap gap-x-7">
+            <label class="opcion"><input type="radio" name="entrega" value="retiro" /><span>Lo busco en la tienda</span></label>
+            <label class="opcion"><input type="radio" name="entrega" value="delivery" /><span>Que lo lleven</span></label>
+          </div>
+          <p data-si="retiro" hidden class="mt-2 text-suave">{negocio.direccion}. {negocio.referencia}.</p>
+          <div data-si="delivery" hidden class="mt-2 max-w-xl">
+            <label for="zona" class="font-semibold">¿A qué zona?</label>
+            <input class="campo" id="zona" name="zona" maxlength="80" autocomplete="off" enterkeyhint="done" aria-describedby="nota-zona" />
+            <p id="nota-zona" class="mt-2 text-[15px] text-suave">Basta con el sector. El costo te lo dicen por WhatsApp.</p>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="botones" id="botones">
+      <button type="button" class="lazo" id="siguiente">Siguiente</button>
+      <button type="button" class="enlace" id="atras" hidden>Atrás</button>
+    </div>
+  </form>
+
+  <aside class="resumen" id="resumen" aria-labelledby="resumen-titulo">
+    <div class="tira">
+      <h3 id="resumen-titulo" class="text-[26px] font-bold leading-none tracking-[-.035em]">Tu regalo</h3>
+      <p id="vacio" class="mt-3">Cada cosa que elijas queda escrita en esta cinta.</p>
+      <ul id="lineas" class="mt-3"></ul>
+      <p id="aviso-dia" role="status" class="border-t border-white/30 pt-3 font-medium empty:hidden"></p>
+      <button type="submit" form="armar-form" class="lazo claro mt-5" id="enviar">Enviar por WhatsApp</button>
+      <p class="mt-3 text-[15px]">Puedes enviarlo cuando quieras. Lo que falte lo acuerdan por chat.</p>
+    </div>
+    <details id="previa" class="mt-4" hidden>
+      <summary class="enlace cursor-pointer">Ver el mensaje</summary>
+      <p id="mensaje" class="mt-1 whitespace-pre-wrap border-l-2 border-piedra pl-4 text-[15px] text-suave"></p>
+    </details>
+    <button type="button" class="enlace" id="vaciar" hidden>Empezar de nuevo</button>
+  </aside>
+</section>
+
+
+<style>
+  .armar { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 40px 48px; background: var(--color-papel); overflow-x: clip; }
+  fieldset { margin-inline: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; }
+  legend:focus, label:focus { outline: 0; }
+  .pasos { position: relative; margin: 18px 0 22px; overflow: clip; background: var(--color-neutro); }
+  .pasos ol { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .avance { position: absolute; inset: 0; background: var(--color-rosa-oscuro); clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); transform: translateX(calc((var(--paso, 0) + 1) * 20% - 100% + 7px)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .paso-boton { width: 100%; min-height: 48px; font-size: clamp(14px, 3.75vw, 18px); font-weight: 600; letter-spacing: -.02em; color: var(--color-rosa-oscuro); transition: color .25s; }
+  .paso-boton.hecho { color: #fff; }
+  .paso-boton[aria-current] { font-weight: 700; }
+  .paso-boton:focus-visible { outline-offset: -4px; outline-color: var(--color-tinta); }
+  .paso-boton.hecho:focus-visible { outline-color: #fff; }
+
+  /* Todos los pasos ocupan el mismo sitio: al cambiar, nada salta y el botón no se mueve */
+  .paneles { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transform: translateX(44px); transition: opacity .16s ease-in, transform .16s ease-in, visibility 0s .16s; }
+  .panel.antes { transform: translateX(-44px); }
+  .panel.activo { visibility: visible; opacity: 1; transform: none; transition: opacity .32s .1s ease-out, transform .46s .1s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+
+  .modelo { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-right: 14px; background: var(--color-neutro); line-height: 1.25; }
+  .modelo img { width: 72px; height: 72px; object-fit: cover; }
+  .modelo p { flex: 1; min-width: 0; }
+
+  .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 24px; }
+  .piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pieza { aspect-ratio: 3 / 4; }
+
+  .globo { position: absolute; left: 50%; top: 6%; width: min(92%, 260px); aspect-ratio: 1; translate: -50% 0; }
+  .globo :global(img) { height: 100%; }
+  .globo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .globo :global(text) { font-family: Playball, cursive; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgb(28 27 26 / .4); stroke-width: .9px; stroke-linejoin: round; }
+
+  .tarjeta { max-width: 520px; padding: 22px 26px; background: #fff; border: 1px solid var(--color-piedra); border-top: 10px solid var(--color-rosa); }
+  .tarjeta:focus-within { border-color: var(--color-rosa); }
+  textarea { display: block; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 21px; line-height: 1.4; letter-spacing: -.015em; resize: vertical; }
+
+  /* El resumen es la misma cinta de la portada, colgada: crece con cada elección */
+  .resumen { scroll-margin-top: 0; }
+  .tira { margin-top: 32px; padding: 30px 26px 62px; background: var(--color-rosa-oscuro); color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 34px), 0 100%); }
+  .tira :global(li) { position: relative; overflow: hidden; }
+  .tira :global(li .quitar) { position: absolute; right: 0; bottom: 0; width: auto; height: auto; min-height: 44px; padding: 18px 0 8px 14px; border: 0; background: var(--color-rosa-oscuro); font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+  .tira :global(li button) { display: block; width: 100%; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .3); text-align: left; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .tira :global(li button small) { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+  .tira :global(li button:hover) { text-decoration: underline; text-underline-offset: 4px; }
+  .tira :global(:focus-visible) { outline-color: #fff; outline-offset: -3px; }
+
+  @media (max-width: 959px) {
+    .armar { padding-block: 36px 40px; }
+    /* Siguiente y Atrás quedan fijos abajo mientras se arma el regalo */
+    .botones {  flex-wrap: nowrap; justify-content: space-between; gap: 14px; margin: 14px calc(-1 * clamp(20px, 5vw, 72px)) 0; padding: 10px clamp(20px, 5vw, 72px) calc(10px + env(safe-area-inset-bottom)); background: var(--color-papel); border-top: 1px solid var(--color-piedra); }
+    .botones .lazo { flex: 1; order: 2; }
+    .armar.dentro .botones { position: sticky; z-index: 6; bottom: 0; }
+    @media (prefers-reduced-motion: no-preference) { .armar.dentro .botones { animation: subir .34s cubic-bezier(.2, .8, .2, 1); } }
+    .tira { margin-top: 26px; padding: 24px 22px 56px; }
+    /* En teléfono las respuestas cortas van de dos en dos */
+    .tira ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: stretch; }
+    .tira :global(li button) { height: 100%; align-content: start; }
+    .tira :global(li:is([data-clave=frase], [data-clave=tarjeta], [data-clave=entrega], [data-clave=modelo], [data-clave=fecha])) { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel, .panel.activo, .avance { transition: none; } }
+  @media (min-width: 600px) and (max-width: 959px) { .pieza { aspect-ratio: 1; } }
+  @media (min-width: 960px) {
+    .armar { grid-template-columns: minmax(0, 1fr) 372px; column-gap: clamp(40px, 5vw, 84px); padding-block: 0 72px; }
+    .taller { padding-top: 60px; }
+    .paneles { min-height: 496px; }
+    .pasos { max-width: 720px; margin: 24px 0 28px; }
+    .pieza { aspect-ratio: auto; height: clamp(250px, 21vw, 310px); }
+    .tira { margin-top: 0; padding: 60px 32px 70px; }
+  }
+  @keyframes subir { from { transform: translateY(100%); } }
+</style>
+
+<script>
+  import '../scripts/armar';
+</script>

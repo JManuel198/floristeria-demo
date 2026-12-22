@@ -1,0 +1,6 @@
+[
+  {"id": "cumpleanos", "nombre": "Un cumpleaños", "cinta": "Feliz cumpleaños", "foto": "ramo-girasoles", "alt": "Ramo de girasoles, rosas y claveles envuelto en papel claro"},
+  {"id": "aniversario", "nombre": "Un aniversario", "cinta": "Te amo", "foto": "ramo-corazon-rosas", "alt": "Corazón de rosas rojas con las palabras I love you en dorado"},
+  {"id": "graduacion", "nombre": "Una graduación", "cinta": "¡Lo lograste!", "foto": "osito-graduacion", "alt": "Arreglo de rosas y claveles con un osito de birrete"},
+  {"id": "porque-si", "nombre": "Nada, porque sí", "cinta": "Porque sí", "foto": "ramo-tulipanes", "alt": "Ramo de tulipanes amarillos con lazo blanco"}
+]

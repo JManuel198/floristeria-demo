@@ -1,0 +1,18 @@
+[
+  {"foto": "ramo-girasoles-y-rosas", "nombre": "Girasoles y rosas", "regalo": "ramo", "grupos": ["ramos"], "detalle": "Girasoles, rosas y claveles en papel claro, con lazo.", "precio": "[PRECIO]"},
+  {"foto": "globo-burbuja-feliz-aniversario", "nombre": "Globo Feliz aniversario", "regalo": "globos", "grupos": ["globos"], "detalle": "Globo transparente con luces, flores moradas y la frase escrita.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-gerberas-con-koala", "nombre": "Gerberas con koala", "regalo": "ramo", "grupos": ["arreglos", "detalles"], "detalle": "Gerberas, lirios y rosas en caja, con un koala de peluche.", "precio": "[PRECIO]"},
+  {"foto": "rosas-rojas-con-bombones-dorados", "nombre": "Rosas rojas y bombones", "regalo": "ramo", "grupos": ["ramos", "detalles"], "detalle": "Rosas rojas alrededor de un corazón de bombones.", "precio": "[PRECIO]"},
+  {"foto": "maleta-girasoles-y-rosas", "nombre": "Maleta de girasoles", "regalo": "ramo", "grupos": ["arreglos"], "detalle": "Una maleta pequeña llena de girasoles y rosas amarillas.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-lirios-con-globos", "nombre": "Lirios con globos", "regalo": "globos", "grupos": ["arreglos", "globos"], "detalle": "Lirios, rosas y flores lilas en caja, con globos de corazón.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-gerberas-coral", "nombre": "Gerberas coral", "regalo": "ramo", "grupos": ["arreglos"], "detalle": "Gerberas y rosas en caja de yute, con perlas.", "precio": "[PRECIO]"},
+  {"foto": "ramo-rosas-mixtas-pastel", "nombre": "Rosas en tonos suaves", "regalo": "ramo", "grupos": ["ramos"], "detalle": "Rosas rosadas, lilas y crema en papel translúcido.", "precio": "[PRECIO]"},
+  {"foto": "bouquet-globos-personajes", "nombre": "Bouquet de globos", "regalo": "globos", "grupos": ["globos"], "detalle": "Globos de personajes envueltos como un ramo.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-graduacion-osito", "nombre": "Osito de graduación", "regalo": "ramo", "grupos": ["arreglos", "detalles"], "detalle": "Rosas y claveles en caja, con un osito de birrete.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-girasoles-mariposa", "nombre": "Girasoles y mariposa", "regalo": "ramo", "grupos": ["arreglos"], "detalle": "Girasoles y rosas amarillas en caja blanca.", "precio": "[PRECIO]"},
+  {"foto": "ramo-rosas-blancas-feliz-cumpleanos", "nombre": "Rosas blancas de cumpleaños", "regalo": "ramo", "grupos": ["ramos"], "detalle": "Rosas blancas con una cinta que dice Feliz cumpleaños.", "precio": "[PRECIO]"},
+  {"foto": "arreglo-con-globo-confeti", "nombre": "Caja con globo de confeti", "regalo": "globos", "grupos": ["arreglos", "globos"], "detalle": "Rosas y claveles en caja, con globo de confeti dorado.", "precio": "[PRECIO]"},
+  {"foto": "rosas-rojas-con-bombones-corazon", "nombre": "Rosas y caja de corazón", "regalo": "ramo", "grupos": ["ramos", "detalles"], "detalle": "Rosas rojas con una caja de bombones en forma de corazón.", "precio": "[PRECIO]"},
+  {"foto": "ramo-tulipanes-amarillos", "nombre": "Tulipanes amarillos", "regalo": "ramo", "grupos": ["ramos"], "detalle": "Tulipanes amarillos con lazo blanco.", "precio": "[PRECIO]"},
+  {"foto": "ramo-tulipanes-blancos", "nombre": "Tulipanes blancos", "regalo": "ramo", "grupos": ["ramos"], "detalle": "Tulipanes blancos en papel rosado con borde dorado.", "precio": "[PRECIO]"}
+]

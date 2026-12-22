@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import negocio from '../data/negocio.json';
+import logo from '../assets/logo.png';
+const hola = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent('Hola, Coco Gifts. Tengo una consulta.')}`;
+---
+<footer id="tienda" class="tienda" aria-labelledby="tienda-titulo">
+  <!-- La etiqueta del regalo, con el logo original en grande -->
+  <div class="tarjeta" data-entra>
+    <Image src={logo} alt="Coco Gifts, flores y globos" width={400} densities={[1, 2]} />
+    <a class="lazo" href={hola} target="_blank" rel="noopener">Escríbeles por WhatsApp</a>
+    <p><a class="enlace" href={`tel:+${negocio.telefono}`}>Llamar {negocio.telefonoVisible}</a></p>
+    <p><a class="enlace" href={negocio.instagram} target="_blank" rel="noopener">{negocio.usuario}</a></p>
+  </div>
+  <div class="datos">
+    <h2 id="tienda-titulo" data-entra>Te esperamos</h2>
+    <div class="visita">
+      <p class="estado"><strong id="estado"></strong><br />{negocio.horarioTexto}</p>
+      <p>{negocio.direccion}. {negocio.ciudad}.<br />{negocio.referencia}.</p>
+      <a class="lazo claro" href={negocio.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <dl>
+      <div><dt>Entrega</dt><dd>{negocio.entrega}</dd></div>
+      <div><dt>Pago</dt><dd>{negocio.pagos}</dd></div>
+      <div><dt>También hacen</dt><dd>{negocio.servicios}</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<style>
+  .tienda { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-rosa); color: #fff; overflow: clip; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .tarjeta { margin-inline: clamp(20px, 5vw, 72px); padding: 26px 22px 40px; background: #fff; color: var(--color-tinta); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 26px), 0 100%); }
+  .tarjeta :global(img) { width: min(100%, 272px); height: auto; margin: 0 auto 20px; }
+  .tarjeta .lazo { width: 100%; padding-inline: 20px 30px; }
+  .tarjeta p { display: inline-block; margin-right: 16px; font-size: 16px; }
+  .datos { padding: 28px clamp(20px, 5vw, 72px) 0; font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+  h2 { font-size: clamp(46px, 7vw, 104px); font-weight: 800; line-height: .94; letter-spacing: -.055em; }
+  .visita p { max-width: 34ch; margin-top: 12px; }
+  .visita .lazo { margin-top: 20px; }
+  .visita .lazo:focus-visible, .datos :focus-visible { outline: 0; }
+  dl { display: grid; gap: 12px; margin: 24px 0 0; padding-top: 16px; border-top: 3px solid #fff; }
+  dt { font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+  dd { margin: 0; max-width: 40ch; }
+  @media (min-width: 960px) {
+    .tienda { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); padding-bottom: 72px; }
+    .tarjeta { align-self: start; margin-right: 0; padding: 72px 40px 76px; }
+    .tarjeta :global(img) { width: min(100%, 400px); margin-bottom: 44px; }
+    .datos { padding: 64px clamp(20px, 5vw, 72px) 0 clamp(40px, 6vw, 100px); }
+    .visita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 14px; }
+    .visita .lazo { justify-self: start; }
+    dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+  }
+</style>
+
+<script>
+  import { estado } from '../lib/horario';
+  const pintar = () => { document.querySelector('#estado')!.textContent = estado().texto; };
+  pintar();
+  setInterval(pintar, 60_000);
+</script>

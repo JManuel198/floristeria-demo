@@ -1,0 +1,27 @@
+{
+  "regalos": [
+    { "id": "ramo", "nombre": "Ramo", "enMensaje": "Ramo de flores", "foto": "ramo-gerberas", "alt": "" },
+    { "id": "globos", "nombre": "Globos", "enMensaje": "Bouquet con globos", "foto": "arreglo-globo", "alt": "" },
+    { "id": "eterna", "nombre": "Rosa eterna", "enMensaje": "Rosa eterna", "foto": null, "alt": "" }
+  ],
+  "ocasiones": [
+    { "id": "cumpleanos", "nombre": "Cumpleaños", "tarjeta": "Que este año te trate tan bonito como tú tratas a los demás. ¡Feliz cumpleaños!" },
+    { "id": "aniversario", "nombre": "Aniversario", "tarjeta": "Por todo lo que hemos vivido y por lo que falta. Te amo." },
+    { "id": "graduacion", "nombre": "Graduación", "tarjeta": "Siempre supe que ibas a llegar. ¡Felicidades!" },
+    { "id": "porque-si", "nombre": "Porque sí", "tarjeta": "No es una fecha especial. Solo quería verte sonreír." },
+    { "id": "otra", "nombre": "Otra ocasión", "tarjeta": "Con todo mi cariño, para ti." }
+  ],
+  "estilos": [
+    { "id": "rosados", "nombre": "Tonos rosados", "foto": "arreglo-gerberas-coral" },
+    { "id": "suaves", "nombre": "Colores suaves", "foto": "ramo-rosas-blancas-feliz-cumpleanos" },
+    { "id": "vibrante", "nombre": "Algo vibrante", "foto": "arreglo-girasoles-mariposa" }
+  ],
+  "sinEstilo": { "id": "ustedes", "nombre": "Que elija Coco Gifts" },
+  "presupuestos": ["Unos $20", "Unos $50", "Unos $80", "Algo especial", "Aún no lo sé"],
+  "extras": [
+    { "id": "globo", "nombre": "Globo", "foto": null },
+    { "id": "dulces", "nombre": "Dulces", "foto": "rosas-rojas-con-bombones-dorados" },
+    { "id": "peluche", "nombre": "Peluche", "foto": "arreglo-graduacion-osito" }
+  ],
+  "frases": { "cumpleanos": "Feliz cumpleaños", "aniversario": "Feliz aniversario", "graduacion": "¡Lo lograste!", "porque-si": "Te quiero", "otra": "Para ti" }
+}
