@@ -8,10 +8,10 @@
       const t = e.target;
       if (!(t instanceof Element)) return;
       if (e.type === 'click') {
-        const n = t.closest('button, #empezar, #para-hoy');
+        const n = t.closest('button, #empezar, #para-hoy, [data-muestra]');
         if (!n) return;
         e.stopImmediatePropagation();
-        if (n.matches('button')) e.preventDefault();
+        if (n.matches('button, [data-muestra]')) e.preventDefault();
         // Insistir en el mismo botón cuenta una vez; de varias fotos vale la última
         if (cola.at(-1)?.n === n) return;
         if (n.dataset.foto) for (let i = cola.length; i--;) if (cola[i].n.dataset.foto) cola.splice(i, 1)[0].n.classList.remove('espera');

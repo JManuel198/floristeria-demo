@@ -18,6 +18,7 @@ Datos confirmados el 22-12-2026. La fuente de cada uno está en la ficha del neg
 - No afirmar entrega el mismo día ni duración de la rosa eterna: no están confirmadas.
 - El logo se usa tal cual, a color y sobre blanco. No recolorearlo.
 - Contenido solo en `src/data/`. Los componentes no llevan datos del negocio escritos.
+- Todo enlace nuevo a WhatsApp o teléfono usa `aWhatsapp()`, `aLlamar` o `enviar()`, de `lib/pedido.ts`. Así la propuesta nunca contacta al negocio.
 - `main` no se toca sin permiso. Preguntar antes de commit, push o publicar.
 
 ## Recorrido
@@ -35,6 +36,7 @@ Portada → Cómo se pide → Catálogo → Arma tu regalo → Historia → Tien
 | Animaciones compartidas | `scripts/mover.ts`, final de `styles/global.css` |
 | Toques hechos antes de que cargue el código | `components/Espera.astro` los guarda, `scripts/espera.ts` los repite |
 | Orden de carga del código, dentro del HTML | `scripts/inicio.ts` |
+| Muestra que no envía: ventana con el mensaje | `lib/pedido.ts`, `scripts/muestra.ts`, `components/Muestra.astro` |
 | `noindex`, aviso y datos para compartir | `layouts/Base.astro` |
 
 La portada y el catálogo pasan elecciones al armador con `elegir()` (`scripts/estado-pedido.ts`).

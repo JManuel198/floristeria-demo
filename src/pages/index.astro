@@ -9,6 +9,7 @@ import ComoSePide from '../components/ComoSePide.astro';
 import Historia from '../components/Historia.astro';
 import Pulgar from '../components/Pulgar.astro';
 import Espera from '../components/Espera.astro';
+import Muestra from '../components/Muestra.astro';
 import negocio from '../data/negocio.json';
 const ficha = {
   '@context': 'https://schema.org', '@type': 'Florist', name: negocio.nombre, url: Astro.site!.href,
@@ -29,6 +30,7 @@ const ficha = {
   </main>
   <Tienda />
   <Pulgar />
+  {negocio.propuesta && <Muestra />}
   <script>
     import '../scripts/inicio';
   </script>

@@ -1,0 +1,19 @@
+---
+// Solo existe mientras "propuesta" sea true en data/negocio.json. La abre scripts/muestra.ts
+---
+<dialog id="muestra" closedby="any" aria-labelledby="muestra-titulo" data-mensaje="Este es el mensaje que le llegaría a Coco Gifts:" data-llamada="En la web oficial, este enlace haría la llamada:">
+  <h2 id="muestra-titulo" tabindex="-1" autofocus>Es una muestra. No se envió nada.</h2>
+  <p data-que></p>
+  <p class="texto" data-texto></p>
+  <form method="dialog"><button type="submit" class="lazo">Volver a la web</button></form>
+</dialog>
+
+<style>
+  dialog { box-sizing: border-box; width: min(540px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 32px; border: 0; background: var(--color-papel); color: inherit; overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgb(28 27 26 / .72); }
+  h2 { margin-bottom: 14px; font-size: clamp(28px, 6vw, 36px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; outline: 0; }
+  .texto { white-space: pre-line; overflow-wrap: anywhere; margin: 12px 0 24px; padding: 16px 18px; background: var(--color-neutro); }
+  .lazo { width: 100%; }
+  /* En teléfono sale de abajo, con el botón al alcance del pulgar */
+  @media (max-width: 599px) { dialog { width: 100vw; margin: auto 0 0; padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); } }
+</style>

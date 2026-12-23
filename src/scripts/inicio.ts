@@ -4,6 +4,7 @@ import './catalogo';
 import './armar';
 import './tienda';
 import './pulgar';
+import './muestra';
 import { entradas } from './mover';
 import { repetirToques } from './espera';
 

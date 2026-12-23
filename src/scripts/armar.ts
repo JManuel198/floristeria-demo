@@ -1,6 +1,6 @@
 import datos from '../data/armar.json';
 import { ahora, avisoDia } from '../lib/horario';
-import { enlace, fechaDe, lineas, llevaGlobo, mensaje, type Pedido } from '../lib/pedido';
+import { enviar, fechaDe, lineas, llevaGlobo, mensaje, type Pedido } from '../lib/pedido';
 import { escribirGlobo } from '../lib/globo';
 import { alElegir } from './estado-pedido';
 import { calma, SUAVE } from './mover';
@@ -150,10 +150,7 @@ form.addEventListener('submit', (e) => {
     form.querySelector<HTMLInputElement>('[name=regalo]')!.focus({ preventScroll: true });
     return;
   }
-  const url = enlace(mensaje(p));
-  // Si se tocó "Enviar" mientras cargaba, el navegador ya no deja abrir otra pestaña
-  if (navigator.userActivation?.isActive === false) location.assign(url);
-  else window.open(url, '_blank', 'noopener');
+  enviar(mensaje(p));
 });
 
 $('#modelo-quitar').addEventListener('click', () => { escribir({ modelo: '' }); pintar(); form.querySelector<HTMLInputElement>('[name=regalo]:checked')?.focus({ preventScroll: true }); });

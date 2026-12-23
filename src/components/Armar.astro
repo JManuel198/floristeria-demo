@@ -9,7 +9,7 @@ const chicas = { widths: [240, 400, 640], sizes: '(min-width: 960px) 280px, 32vw
 const pregunta = 'mb-2 text-[clamp(21px,1.9vw,27px)] font-bold leading-tight tracking-[-.03em]';
 ---
 <section id="armar" class="armar lado" aria-labelledby="armar-titulo">
-  <noscript class="block py-6">Para armar tu regalo aquí hace falta JavaScript. También puedes <a class="underline" href={`https://wa.me/${negocio.whatsapp}`}>escribirnos por WhatsApp</a>.</noscript>
+  <noscript class="block py-6">Para armar tu regalo aquí hace falta JavaScript.{!negocio.propuesta && <> También puedes <a class="underline" href={`https://wa.me/${negocio.whatsapp}`}>escribirnos por WhatsApp</a>.</>}</noscript>
   <form id="armar-form" class="taller" aria-labelledby="armar-titulo" novalidate>
     <h2 class="titulo" id="armar-titulo" data-entra>Arma tu regalo</h2>
     <!-- Los pasos son la cinta: avanza hasta donde vas -->

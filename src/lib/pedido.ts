@@ -45,4 +45,17 @@ export function mensaje(p: Pedido): string {
   const cierre = p.cuando === 'hoy' ? '¿Da tiempo para hoy? ¿Qué precio tendría?' : '¿Me confirman si se puede y el precio?';
   return `Hola, Coco Gifts. Quiero pedir un regalo:\n\n${cuerpo}\n\n${cierre}`;
 }
-export const enlace = (texto: string) => `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(texto)}`;
+const enlace = (texto: string) => `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+/** Atributos de un enlace a WhatsApp. Mientras sea propuesta no lleva el número: abre la ventana de components/Muestra.astro. */
+export const aWhatsapp = (texto: string) => negocio.propuesta ? { href: '#muestra', 'data-muestra': texto } : { href: enlace(texto), target: '_blank', rel: 'noopener' };
+/** Lo mismo para llamar por teléfono. */
+export const aLlamar = negocio.propuesta ? { href: '#muestra', 'data-muestra': `Llamada al ${negocio.telefonoVisible}`, 'data-llamada': '' } : { href: `tel:+${negocio.telefono}` };
+
+/** Abre WhatsApp con el mensaje escrito; en la propuesta solo lo enseña. */
+export function enviar(texto: string) {
+  if (negocio.propuesta) document.dispatchEvent(new CustomEvent('muestra', { detail: texto }));
+  // Si se tocó "Enviar" mientras cargaba, el navegador ya no deja abrir otra pestaña
+  else if (navigator.userActivation?.isActive === false) location.assign(enlace(texto));
+  else window.open(enlace(texto), '_blank', 'noopener');
+}

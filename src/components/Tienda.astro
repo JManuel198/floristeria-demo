@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import negocio from '../data/negocio.json';
 import logo from '../assets/logo.png';
-const hola = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent('Hola, Coco Gifts. Tengo una consulta.')}`;
+import { aWhatsapp, aLlamar } from '../lib/pedido';
 ---
 <footer id="tienda" class="tienda" aria-labelledby="tienda-titulo">
   <!-- La etiqueta del regalo, con el logo original en grande -->
   <div class="tarjeta" data-entra>
     <Image src={logo} alt="Coco Gifts, flores y globos" width={400} densities={[1, 2]} />
-    <a class="lazo" href={hola} target="_blank" rel="noopener">Escríbeles por WhatsApp</a>
-    <p><a class="enlace" href={`tel:+${negocio.telefono}`}>Llamar {negocio.telefonoVisible}</a></p>
+    <a class="lazo" {...aWhatsapp('Hola, Coco Gifts. Tengo una consulta.')}>Escríbeles por WhatsApp</a>
+    <p><a class="enlace" {...aLlamar}>Llamar {negocio.telefonoVisible}</a></p>
     <p><a class="enlace" href={negocio.instagram} target="_blank" rel="noopener">{negocio.usuario}</a></p>
   </div>
   <div class="datos">

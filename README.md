@@ -45,7 +45,9 @@ Lo que está `[ENTRE CORCHETES]` falta por confirmar.
 
 ## Quitar el aviso de propuesta
 
-En `src/data/negocio.json`, cambia `"propuesta": true` por `false`. Quita la franja de arriba y permite que Google muestre la web. Hazlo solo cuando la tienda la apruebe.
+En `src/data/negocio.json`, cambia `"propuesta": true` por `false`. Quita la franja de arriba, permite que Google muestre la web y hace que los botones abran el WhatsApp y el teléfono de la tienda. Hazlo solo cuando la tienda la apruebe.
+
+Mientras sea propuesta, ningún botón le escribe ni la llama: se abre una ventana con el mensaje que le llegaría y el aviso "Es una muestra. No se envió nada."
 
 ## Publicar
 
