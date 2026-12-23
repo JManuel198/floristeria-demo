@@ -150,7 +150,10 @@ form.addEventListener('submit', (e) => {
     form.querySelector<HTMLInputElement>('[name=regalo]')!.focus({ preventScroll: true });
     return;
   }
-  window.open(enlace(mensaje(p)), '_blank', 'noopener');
+  const url = enlace(mensaje(p));
+  // Si se tocó "Enviar" mientras cargaba, el navegador ya no deja abrir otra pestaña
+  if (navigator.userActivation?.isActive === false) location.assign(url);
+  else window.open(url, '_blank', 'noopener');
 });
 
 $('#modelo-quitar').addEventListener('click', () => { escribir({ modelo: '' }); pintar(); form.querySelector<HTMLInputElement>('[name=regalo]:checked')?.focus({ preventScroll: true }); });

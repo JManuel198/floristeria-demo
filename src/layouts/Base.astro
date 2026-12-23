@@ -35,9 +35,5 @@ const imagen = new URL('/compartir.jpg', Astro.site).href;
   <body>
     {negocio.propuesta && <p class="h-7 bg-rosa-oscuro text-center text-[13px] leading-7 text-white">Propuesta de diseño, aún no es la web oficial</p>}
     <slot />
-    <script>
-      import { entradas } from '../scripts/mover';
-      entradas();
-    </script>
   </body>
 </html>

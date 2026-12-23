@@ -51,10 +51,3 @@ const hola = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent('Hola,
     dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
   }
 </style>
-
-<script>
-  import { estado } from '../lib/horario';
-  const pintar = () => { document.querySelector('#estado')!.textContent = estado().texto; };
-  pintar();
-  setInterval(pintar, 60_000);
-</script>

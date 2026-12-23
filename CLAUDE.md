@@ -26,13 +26,15 @@ Portada → Cómo se pide → Catálogo → Arma tu regalo → Historia → Tien
 
 | Pieza | Archivo |
 |---|---|
-| Portada: ocasión, "No tengo ideas" y "Es para hoy" | `components/Portada.astro` |
+| Portada: ocasión, "No tengo ideas" y "Es para hoy" | `components/Portada.astro`, `scripts/portada.ts` |
 | Pasos, cinta con el resumen y botones fijos en teléfono | `components/Armar.astro`, `scripts/armar.ts` |
 | Mensaje y líneas del pedido | `lib/pedido.ts` |
 | Abierto o cerrado y avisos por fecha, en hora de Venezuela | `lib/horario.ts` |
-| Filtros, ficha y "Quiero uno así" | `components/Catalogo.astro` |
-| Menú de teléfono, al alcance del pulgar | `components/Pulgar.astro` |
+| Filtros, ficha y "Quiero uno así" | `components/Catalogo.astro`, `scripts/catalogo.ts` |
+| Menú de teléfono, al alcance del pulgar | `components/Pulgar.astro`, `scripts/pulgar.ts` |
 | Animaciones compartidas | `scripts/mover.ts`, final de `styles/global.css` |
+| Toques hechos antes de que cargue el código | `components/Espera.astro` los guarda, `scripts/espera.ts` los repite |
+| Orden de carga del código, dentro del HTML | `scripts/inicio.ts` |
 | `noindex`, aviso y datos para compartir | `layouts/Base.astro` |
 
 La portada y el catálogo pasan elecciones al armador con `elegir()` (`scripts/estado-pedido.ts`).
@@ -66,3 +68,4 @@ La idea es una cinta: cruza el ramo en la portada, avanza con los pasos, cuelga 
 1. `npm run build` (incluye la revisión de tipos).
 2. Probar sobre la versión compilada a 360, 390, 768 y 1440 px: cumpleaños, regalo para hoy y "No tengo ideas".
 3. Leer el mensaje de WhatsApp sin enviarlo.
+4. Repetir un pedido tocando antes de que cargue el código, con la red lenta. Si se añade un enlace que dependa de JavaScript, incluirlo en la lista de `Espera.astro`; los botones ya entran solos.

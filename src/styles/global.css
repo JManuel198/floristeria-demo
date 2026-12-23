@@ -37,6 +37,9 @@
   .lazo.claro, .lazo.claro:hover { background: #fff; color: var(--color-rosa-oscuro); }
   .enlace { min-height: 48px; display: inline-flex; align-items: center; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .enlace:hover { text-decoration-thickness: 2px; }
+  /* Tocado antes de que la web esté lista: responde enseguida (scripts/espera.ts) */
+  .espera { cursor: progress; opacity: .65; }
+  @media (prefers-reduced-motion: no-preference) { .espera { animation: esperar .7s ease-in-out infinite alternate; } @keyframes esperar { from { opacity: .85; } to { opacity: .5; } } }
 
   /* Opción de texto: se subraya en rosa, como en la portada */
   .opcion { position: relative; display: inline-block; cursor: pointer; }

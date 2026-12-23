@@ -1,0 +1,32 @@
+---
+// Guarda los toques hechos antes de que cargue el código; los repite scripts/espera.ts
+---
+<script is:inline>
+  (() => {
+    const cola = [], tipos = ['click', 'input', 'change'];
+    const oir = (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      if (e.type === 'click') {
+        const n = t.closest('button, #empezar, #para-hoy');
+        if (!n) return;
+        e.stopImmediatePropagation();
+        if (n.matches('button')) e.preventDefault();
+        // Insistir en el mismo botón cuenta una vez; de varias fotos vale la última
+        if (cola.at(-1)?.n === n) return;
+        if (n.dataset.foto) for (let i = cola.length; i--;) if (cola[i].n.dataset.foto) cola.splice(i, 1)[0].n.classList.remove('espera');
+        n.classList.add('espera');
+        cola.push({ n, tipo: 'click' });
+      } else if (t.matches('input, textarea')) {
+        const opcion = t.type === 'radio' || t.type === 'checkbox';
+        e.stopImmediatePropagation();
+        if (opcion !== (e.type === 'change')) return;
+        const i = opcion ? -1 : cola.findIndex((c) => c.n === t);
+        if (i >= 0) cola.splice(i, 1);
+        cola.push({ n: t, tipo: e.type, valor: t.value, marcado: t.checked });
+      }
+    };
+    tipos.forEach((x) => addEventListener(x, oir, true));
+    window.cocoEspera = { cola, soltar: () => tipos.forEach((x) => removeEventListener(x, oir, true)) };
+  })();
+</script>
